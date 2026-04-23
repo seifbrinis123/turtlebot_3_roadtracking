@@ -1,0 +1,89 @@
+<launch>
+  <!-- ===================== -->
+  <!--       DETECTOR        -->
+  <!-- ===================== -->
+  <node pkg="roadtracking" name="detecteur_route" type="detecteur_route_node.py" output="screen">
+    <!-- Model -->
+    <param name="model_path" value="/home/ubuntu/catkin_ws/src/roadtracking/src/scripts/best.onnx"/>
+    <param name="target_size" value="128"/>
+    <param name="conf_threshold" value="0.25"/>
+    <param name="display" value="true"/>
+    <param name="log_period" value="0.50"/>
+    <!-- Route -->
+    <param name="roi_y0" value="0.60"/>
+    <param name="hline_y" value="0.40"/>
+    <param name="hline_thickness" value="3"/>
+    <param name="min_intersection_pix" value="8"/>
+    <!-- Crosswalk -->
+    <param name="crosswalk_conf_min" value="0.45"/>
+    <param name="cross_hline_y" value="0.90"/>
+    <param name="cross_hline_thickness" value="5"/>
+    <param name="cross_min_intersection_pix" value="20"/>
+    <param name="crosswalk_cooldown" value="5.0"/>
+    <!-- Nav arrows -->
+    <param name="nav_conf_min" value="0.60"/>
+    <param name="nav_hold_time" value="0.80"/>
+    <param name="wrongway_persist_time" value="2.5"/>
+    <!-- Parking -->
+    <param name="parking_conf_min" value="0.45"/>
+    <param name="parking_right_margin" value="0.15"/>
+    <param name="parking_area_min" value="0.010"/>
+    <param name="parking_area_max" value="0.35"/>
+    <!-- Robot near (optional stop) -->
+    <param name="robot_conf_min" value="0.45"/>
+    <param name="robot_hline_y" value="0.50"/>
+    <param name="robot_hline_thickness" value="5"/>
+    <param name="robot_min_intersection_pix" value="20"/>
+  </node>
+  <!-- ===================== -->
+  <!--      CONTROLLER       -->
+  <!-- ===================== -->
+  <node pkg="roadtracking" name="controleur_route" type="controleur_route_node.py" output="screen">
+    <!-- Loop -->
+    <param name="freq_control" value="10"/>
+    <!-- Route tracking -->
+    <param name="kp_ang" value="0.55"/>
+    <param name="w_max" value="0.45"/>
+    <param name="v_max" value="0.15"/>
+    <param name="deadband" value="0.05"/>
+    <param name="ex_alpha" value="0.35"/>
+    <!-- Slew-rate -->
+    <param name="w_rate_max" value="0.80"/>
+    <param name="v_rate" value="0.20"/>
+    <!-- Speed profile -->
+    <param name="straight_band" value="0.10"/>
+    <param name="v_straight" value="0.12"/>
+    <param name="v_curve" value="0.07"/>
+    <!-- Search -->
+    <param name="search_w" value="-0.20"/>
+    <param name="detection_timeout" value="1.5"/>
+    <param name="search_to_track_time" value="0.25"/>
+    <param name="track_to_search_time" value="0.35"/>
+    <!-- Crosswalk stop -->
+    <param name="crosswalk_stop_time" value="2.5"/>
+    <!-- Robot near -->
+    <param name="robot_stop_hold" value="0.3"/>
+    <!-- Parking enable -->
+    <param name="park_enable" value="true"/>
+    <!-- Parking trigger -->
+    <param name="park_right_persist" value="0.40"/>
+    <param name="park_seen_timeout" value="0.80"/>
+    <!-- Parking distance -->
+    <param name="park_dist_max" value="0.80"/>
+    <param name="park_dist_parked" value="0.25"/>
+    <param name="park_dist_alpha" value="0.30"/>
+    <!-- Parking servo -->
+    <param name="park_v" value="0.05"/>
+    <param name="park_kp" value="0.90"/>
+    <param name="park_align_band" value="0.10"/>
+    <param name="park_align_min_time" value="0.40"/>
+    <!-- Parking lost / timeout sécurité -->
+    <param name="park_lost_timeout" value="1.8"/>
+    <param name="park_approach_timeout" value="8.0"/>
+    <!-- Spin + exit -->
+    <param name="park_spin_time" value="1.6"/>
+    <param name="park_spin_w" value="0.80"/>
+    <param name="park_exit_time" value="1.2"/>
+    <param name="park_exit_v" value="0.06"/>
+  </node>
+</launch>
